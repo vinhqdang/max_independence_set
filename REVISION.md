@@ -123,3 +123,9 @@ alphabetical reference list) as the journal requires, and the declarations headi
 * Online Resource 1: `paper/supplement-joh.tex` (19 pp; build the main file first).
 * Cover letter: `paper/cover-letter-joh.txt` (states the three earlier outcomes).
 * Author contributions and competing interests must also be entered in the submission form.
+
+Submitted to the Journal of Heuristics on 11 December 2026 (27 pp + Online Resource 1, 19 pp).
+
+| date | journal | outcome |
+| --- | --- | --- |
+| 11 Dec 2026 | Journal of Heuristics | submitted |
