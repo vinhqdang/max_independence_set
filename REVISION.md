@@ -92,3 +92,23 @@ Submitted to Computational Optimization and Applications on 7 November 2026. Nex
 editor's decision. If reviewers ask for it: run ReduMIS, FastVC and InfVC on the independent
 Delaunay graphs (checksums in `results/instance_checksums.sha256`), add InfVC to the main
 benchmark, and check the InfVC author list and the two arXiv entries in `paper/refs.bib`.
+
+## COAP outcome (reported 11 December 2026)
+
+Computational Optimization and Applications declined the manuscript without review. The
+handling editor (William Hager) wrote that after five unsuccessful attempts over a month he
+could not find a reviewer, and returned the paper so it can go elsewhere. There are no
+reviewer reports, so nothing in the manuscript was assessed or criticised.
+
+Submission history (complete):
+
+| date | journal | reference | outcome |
+| --- | --- | --- | --- |
+| 23 Sep 2026 | Computers & Operations Research | CAOR-D-26-02865 | rejected after review (four reports) |
+| 4 Nov 2026 | European Journal of Operational Research | EJOR-D-26-05254 | sent back at technical check (page limit, keywords) |
+| 5 Nov 2026 | European Journal of Operational Research | EJOR-D-26-05254 | resubmitted; desk-rejected 7 Nov on fit (editor: better suited to a computing journal) |
+| 7 Nov 2026 | Computational Optimization and Applications | - | submitted |
+| 11 Dec 2026 | Computational Optimization and Applications | - | returned without review: no reviewer could be found after five invitations |
+
+The Springer-format files (`paper/cascade-mis-coap.tex`, `paper/supplement-coap.tex`) can be
+reused for another Springer journal with only the cover letter changed.
