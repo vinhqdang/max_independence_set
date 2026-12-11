@@ -112,3 +112,14 @@ Submission history (complete):
 
 The Springer-format files (`paper/cascade-mis-coap.tex`, `paper/supplement-coap.tex`) can be
 reused for another Springer journal with only the cover letter changed.
+
+## Journal of Heuristics (Springer), prepared 11 December 2026
+
+Same Springer Nature template as COAP, switched to author-year references (`sn-mathphys-ay`,
+alphabetical reference list) as the journal requires, and the declarations heading renamed
+"Statements and Declarations" with the compliance-with-ethical-standards item.
+
+* Main manuscript: `paper/cascade-mis-joh.tex` (27 pp).
+* Online Resource 1: `paper/supplement-joh.tex` (19 pp; build the main file first).
+* Cover letter: `paper/cover-letter-joh.txt` (states the three earlier outcomes).
+* Author contributions and competing interests must also be entered in the submission form.
