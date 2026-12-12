@@ -129,3 +129,17 @@ Submitted to the Journal of Heuristics on 11 December 2026 (27 pp + Online Resou
 | date | journal | outcome |
 | --- | --- | --- |
 | 11 Dec 2026 | Journal of Heuristics | submitted |
+
+## Journal of Heuristics outcome (reported 12 December 2026)
+
+Rejected by the editor (Manuel Laguna) without reviewer reports: "if published, would only be
+of marginal interest to the readership". A transfer to another Springer journal was offered;
+the email did not name one.
+
+| date | journal | outcome |
+| --- | --- | --- |
+| 12 Dec 2026 | Journal of Heuristics | rejected by the editor (marginal interest), transfer offered |
+
+Pattern across four venues: one review (CAOR) found the contribution not distinct from prior
+work; the other three did not reach review (scope, no reviewers, marginal interest). The
+recurring issue is the size of the contribution over Borowitz et al. (2025), not formatting.
