@@ -34,6 +34,9 @@ BIN = {
     "cascade": os.path.join(ROOT, "build", "cascade"),
     "numvc": os.path.join(EXT, "libmvc", "numvc"),
     "fastvc": os.path.join(EXT, "libmvc", "fastvc"),
+    # InfVC (Sun et al., IJCAI 2025): the authors' released executable, from the
+    # "Executable file.zip" in github.com/yiyuanwang1988/InfVC (the source needs CPLEX).
+    "infvc": os.path.join(EXT, "infvc-bin", "InfVC"),
 }
 
 # Solver identifier -> (paper, whether it is an exact solver)
@@ -53,6 +56,7 @@ SOLVERS = {
     "highs":       ("HiGHS MIP", True),
     "numvc":       ("Cai et al., JAIR 2013", False),
     "fastvc":      ("Cai et al., JAIR 2017", False),
+    "infvc":       ("Sun et al., IJCAI 2025", False),
 }
 
 
@@ -150,6 +154,30 @@ def invoke(solver, inst, tl, seed, tmp):
         size, note = verify(path, sol, extra=["--one-based"])
         return size, el, size is not None, note
 
+    if solver == "infvc":
+        # InfVC writes "<instance> <seed> <cover size>" to final.txt in its working
+        # directory and checks the cover itself; it does not emit the set, so the
+        # value is recorded as unverified. Each run gets its own directory.
+        dimacs = prepared + ".dimacs"
+        if not os.path.exists(dimacs):
+            return None, 0.0, False, "no DIMACS file"
+        wd = os.path.join(tmp, "infvc.%s.%d" % (name, seed))
+        os.makedirs(wd, exist_ok=True)
+        fin = os.path.join(wd, "final.txt")
+        if os.path.exists(fin):
+            os.remove(fin)
+        el, res, to = run([BIN["infvc"], os.path.abspath(dimacs), str(seed), "%d" % int(tl)],
+                          timeout=tl + 900, cwd=wd)
+        if to or not os.path.exists(fin):
+            return None, el, False, "TIMEOUT" if to else "no result"
+        last = [l for l in open(fin).read().split("\n") if l.strip()][-1].split()
+        if res is not None and "wrong" in (res.stdout or ""):
+            return None, el, False, "solver reported a wrong solution"
+        # Two formats: "<file> <seed> <cover>" after the search, and
+        # "<file> <cover> <seed> <seconds>" when preprocessing alone solved it.
+        cover = int(last[1]) if len(last) == 4 else int(last[2])
+        return inst["n"] - cover, el, False, "cover=%d self-checked" % cover
+
     if solver == "highs":
         ilp = os.path.join(ROOT, "tools", "ilp_baseline.py")
         el, res, to = run(["python3", ilp, path, "--output", sol,
@@ -190,6 +218,8 @@ def main():
     ap.add_argument("--seeds", default="1")
     ap.add_argument("--out", default=os.path.join(ROOT, "results", "raw.csv"))
     ap.add_argument("--tmp", default="/tmp/mis_runs")
+    ap.add_argument("--jobs", type=int, default=1,
+                    help="runs executed concurrently (each run is single-threaded)")
     args = ap.parse_args()
 
     os.makedirs(args.tmp, exist_ok=True)
@@ -221,18 +251,25 @@ def main():
         if new:
             w.writerow(["instance", "family", "n", "m", "solver", "seed",
                         "time_limit", "size", "seconds", "verified", "note"])
-        for inst in insts:
-            for solver in args.solvers.split(","):
-                for seed in [int(s) for s in args.seeds.split(",")]:
-                    size, el, ver, note = invoke(solver, inst, args.time_limit, seed, args.tmp)
-                    w.writerow([inst["name"], inst["family"], inst["n"], inst["m"],
-                                solver, seed, args.time_limit,
-                                size if size is not None else "",
-                                "%.3f" % el, int(ver), note])
-                    f.flush()
-                    print("%-20s %-14s seed=%d  size=%-9s %7.2fs  %s"
-                          % (inst["name"], solver, seed,
-                             size if size is not None else "-", el, note), flush=True)
+        tasks = [(inst, solver, int(seed)) for inst in insts
+                 for solver in args.solvers.split(",")
+                 for seed in args.seeds.split(",")]
+
+        def one(t):
+            inst, solver, seed = t
+            return t, invoke(solver, inst, args.time_limit, seed, args.tmp)
+
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max(1, args.jobs)) as ex:
+            for (inst, solver, seed), (size, el, ver, note) in ex.map(one, tasks):
+                w.writerow([inst["name"], inst["family"], inst["n"], inst["m"],
+                            solver, seed, args.time_limit,
+                            size if size is not None else "",
+                            "%.3f" % el, int(ver), note])
+                f.flush()
+                print("%-20s %-14s seed=%d  size=%-9s %7.2fs  %s"
+                      % (inst["name"], solver, seed,
+                         size if size is not None else "-", el, note), flush=True)
 
 
 if __name__ == "__main__":

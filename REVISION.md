@@ -143,3 +143,24 @@ the email did not name one.
 Pattern across four venues: one review (CAOR) found the contribution not distinct from prior
 work; the other three did not reach review (scope, no reviewers, marginal interest). The
 recurring issue is the size of the contribution over Borowitz et al. (2025), not formatting.
+
+## Round 2 experiments: pre-registered plan (12 December 2026, written before the runs)
+
+Question: does Cascade's lead on Delaunay graphs hold on independent graphs and against a
+2025 solver? Same machine (4-core Xeon, cloud container), three single-threaded runs at a
+time, 60 s wall-clock budget, every solver on the same files (SHA-256 verified against
+`results/instance_checksums.sha256`).
+
+* Solvers: Cascade, ReduMIS (KaMIS 2e4b386), FastVC (LibMVC cbcbd53), InfVC (authors'
+  released executable, github.com/yiyuanwang1988/InfVC 29e1413; it prints the cover size
+  and checks it itself, so its values are marked unverified).
+* E1 (Delaunay): 17 graphs - generator seeds 1-6 at 2^16 and 2^18, seeds 1-3 at 2^20, and
+  DIMACS10 delaunay_n16/n18/n20 - with solver seeds 1, 2, 3.
+* E2 (main benchmark on this machine): the other 24 instances of the 27, solver seed 1.
+* Primary test, fixed in advance: per graph, the mean over solver seeds; paired Wilcoxon
+  signed-rank test over the 17 Delaunay graphs on relative gaps to the best mean, Cascade
+  against each baseline, Holm-corrected over three comparisons, alpha = 0.05. The Delaunay
+  claim survives only if Cascade is significantly ahead of every baseline. Whatever the
+  outcome, the result is reported.
+* Smoke test before the runs (10 s, del16): InfVC 20654, Cascade 20647, FastVC 20633,
+  ReduMIS 20617. Not part of the results.

@@ -81,7 +81,7 @@ def main():
                             "web" if name.startswith("web") else "social"))
     if os.path.isdir(args.geometric):
         for fn in sorted(os.listdir(args.geometric)):
-            if fn.endswith(".txt"):
+            if fn.endswith((".txt", ".mtx")):
                 sources.append((fn[:-4], os.path.join(args.geometric, fn), "plain", "geometric"))
     if os.path.isdir(args.bhoslib):
         for d in sorted(os.listdir(args.bhoslib)):
