@@ -131,16 +131,7 @@ def main():
                 L.append(r"\texttt{%s} & %s & " % (i, meta[i][0]) + " & ".join(cells) + r" \\")
             L += [r"\bottomrule", r"\end{tabular}}", r"\end{table}"]
             open("paper/tables/r2main.tex", "w").write("\n".join(L) + "\n")
-            T = [r"\begin{table}[htbp]", r"\centering",
-                 r"\caption{Paired Wilcoxon signed-rank tests of \textsc{Cascade} against each baseline on relative gaps "
-                 r"to the best value, Holm-corrected over the three baselines. E1: the 18 Delaunay graphs, mean over "
-                 r"three seeds (pre-registered primary test). E2: the 27-instance benchmark, seed 1.}",
-                 r"\label{tab:r2tests}", r"\small", r"\fittable{\begin{tabular}{llrrrrr}", r"\toprule",
-                 r"Set & Baseline & win & tie & loss & $p$ & $p_{\mathrm{Holm}}$ \\", r"\midrule"]
-            open("paper/tables/r2tests_e2.part", "w").write("\n".join(
-                "E2 & %s & %d & %d & %d & %s & %s \\\\" % (LABEL[s], w, t, l, fmt_p(p), fmt_p(q))
-                for s, n, w, t, l, p, q in rows) + "\n")
-            open("paper/tables/r2tests_head.part", "w").write("\n".join(T) + "\n")
+            # The test table (paper/tables/r2tests.tex) is written by hand from the printed rows.
 
 
 if __name__ == "__main__":
