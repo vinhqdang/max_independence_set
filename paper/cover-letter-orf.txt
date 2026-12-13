@@ -11,8 +11,8 @@ Dear Editors,
 
 Please consider the enclosed manuscript, "Exact Large-Neighbourhood Search for the
 Maximum Independent Set Problem on Massive Sparse Graphs", for publication in
-Operations Research Forum. It is a computational study of a
-local-search heuristic for a core combinatorial optimization problem, with an algorithm,
+Operations Research Forum, in the Special Issue on Network Models and Applications. It
+is a computational study of a local-search heuristic for a core combinatorial optimization problem on large networks, with an algorithm,
 a proof of admissibility and monotonicity of its move, an implementation and an
 experimental evaluation.
 
