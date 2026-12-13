@@ -164,3 +164,21 @@ time, 60 s wall-clock budget, every solver on the same files (SHA-256 verified a
   outcome, the result is reported.
 * Smoke test before the runs (10 s, del16): InfVC 20654, Cascade 20647, FastVC 20633,
   ReduMIS 20617. Not part of the results.
+
+### Round 2, E1 result (13 December 2026)
+
+Correction to the plan above: the Delaunay set has 18 graphs, not 17 (6 at 2^16, 6 at 2^18,
+3 at 2^20, 3 DIMACS10); the count was written wrongly before the runs, and the test uses all 18.
+
+Pre-registered test (mean over three seeds, relative gaps, Holm over three baselines):
+
+| Cascade vs | win | tie | loss | p_Holm |
+| --- | --- | --- | --- | --- |
+| ReduMIS | 18 | 0 | 0 | 2e-5 |
+| FastVC | 18 | 0 | 0 | 2e-5 |
+| InfVC | 0 | 0 | 18 | 2e-5 |
+
+InfVC has the best mean on all 18 graphs; Cascade is second on all 18 (mean gap 0.040% to
+InfVC), ahead of FastVC (0.123%) and ReduMIS (0.761%). The claim "ahead of every solver on
+Delaunay graphs" is refuted by the 2025 baseline. InfVC overran the budget slightly on the
+2^20 graphs (about 63 s against 60 s). Raw runs: `results/round2_delaunay.csv`.
