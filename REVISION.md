@@ -206,3 +206,11 @@ Cascade-only Delaunay table, revised threats and conclusions.
 
 * Main manuscript: `paper/cascade-mis-orf.tex` (29 pp); Online Resource 1:
   `paper/supplement-orf.tex` (19 pp); cover letter: `paper/cover-letter-orf.txt`.
+
+Submitted to Operations Research Forum, Special Issue on Network Models and Applications
+(guest editors V. A. Kalyagin, G. M. Neshchetkin, P. M. Pardalos; deadline 31 December 2026),
+on 13 December 2026: 29 pp + Online Resource 1 (19 pp), with the round-2 InfVC comparison.
+
+| date | journal | outcome |
+| --- | --- | --- |
+| 13 Dec 2026 | Operations Research Forum (SI Network Models and Applications) | submitted |
