@@ -1,0 +1,32 @@
+\begin{table}[htbp]
+\centering
+\caption{Independent Delaunay graphs, all four solvers on the same machine, 60\,s, solver seeds 1--3: mean size over seeds (larger is better), best mean in bold. \texttt{del}$k$\texttt{\_s}$j$ is generator seed $j$ at $2^k$ points (seed 1 is the main-benchmark graph); \texttt{delaunay\_n}$k$ are the public DIMACS10 graphs. InfVC prints the cover size without the set, so its values are unverified.}
+\label{tab:r2delaunay}
+\small
+\fittable{\begin{tabular}{lrrrr}
+\toprule
+Graph & \textsc{Cascade} & ReduMIS & FastVC & InfVC \\
+\midrule
+\texttt{del16} & 20645.3 & 20639.7 & 20633.7 & \textbf{20656.3} \\
+\texttt{del16\_s2} & 20694.0 & 20690.0 & 20682.0 & \textbf{20701.7} \\
+\texttt{del16\_s3} & 20657.0 & 20655.0 & 20645.7 & \textbf{20661.7} \\
+\texttt{del16\_s4} & 20689.7 & 20685.0 & 20677.3 & \textbf{20695.7} \\
+\texttt{del16\_s5} & 20641.7 & 20638.3 & 20632.3 & \textbf{20652.3} \\
+\texttt{del16\_s6} & 20671.0 & 20669.3 & 20665.3 & \textbf{20681.7} \\
+\texttt{delaunay\_n16} & 20691.0 & 20688.3 & 20682.0 & \textbf{20699.7} \\
+\texttt{del18} & 82662.3 & 82390.3 & 82578.3 & \textbf{82673.7} \\
+\texttt{del18\_s2} & 82682.3 & 82436.0 & 82595.3 & \textbf{82695.7} \\
+\texttt{del18\_s3} & 82659.0 & 82425.0 & 82595.3 & \textbf{82678.3} \\
+\texttt{del18\_s4} & 82697.3 & 82404.3 & 82626.3 & \textbf{82713.3} \\
+\texttt{del18\_s5} & 82653.3 & 82375.7 & 82583.0 & \textbf{82678.3} \\
+\texttt{del18\_s6} & 82730.7 & 82385.3 & 82642.0 & \textbf{82739.7} \\
+\texttt{delaunay\_n18} & 82594.3 & 82397.7 & 82525.7 & \textbf{82613.0} \\
+\texttt{del20} & 330216.3 & 321778.3 & 329833.0 & \textbf{330491.3} \\
+\texttt{del20\_s2} & 330273.7 & 321675.0 & 329923.3 & \textbf{330522.0} \\
+\texttt{del20\_s3} & 330396.7 & 321562.7 & 329917.7 & \textbf{330624.7} \\
+\texttt{delaunay\_n20} & 330343.0 & 321134.7 & 329870.7 & \textbf{330563.3} \\
+\midrule
+mean gap (\%) & 0.040 & 0.761 & 0.123 & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

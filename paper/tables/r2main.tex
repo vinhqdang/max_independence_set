@@ -1,0 +1,43 @@
+\begin{table}[htbp]
+\centering
+\caption{The 27 benchmark instances rerun with all four solvers on one machine, 60\,s, solver seed 1 (larger is better; best in bold; -- no solution within the cutoff). InfVC values are unverified (cover size printed without the set).}
+\label{tab:r2main}
+\footnotesize
+\fittable{\begin{tabular}{llrrrr}
+\toprule
+Instance & Family & \textsc{Cascade} & ReduMIS & FastVC & InfVC \\
+\midrule
+\texttt{rgg16} & geometric & \textbf{16086} & \textbf{16086} & 16080 & \textbf{16086} \\
+\texttt{del16} & geometric & 20647 & 20640 & 20634 & \textbf{20656} \\
+\texttt{rgg18} & geometric & \textbf{64278} & \textbf{64278} & 64249 & \textbf{64278} \\
+\texttt{del18} & geometric & 82662 & 82398 & 82574 & \textbf{82675} \\
+\texttt{rgg20} & geometric & \textbf{256994} & \textbf{256994} & 256573 & \textbf{256994} \\
+\texttt{del20} & geometric & 330185 & 321566 & 329815 & \textbf{330486} \\
+\midrule
+\texttt{roadNet-PA} & road & 533627 & \textbf{533628} & 532561 & \textbf{533628} \\
+\texttt{roadNet-CA} & road & 961850 & \textbf{961851} & 959841 & 961829 \\
+\midrule
+\texttt{ca-AstroPh} & social & \textbf{6760} & \textbf{6760} & \textbf{6760} & \textbf{6760} \\
+\texttt{ca-CondMat} & social & \textbf{9612} & \textbf{9612} & \textbf{9612} & \textbf{9612} \\
+\texttt{email-Enron} & social & \textbf{22255} & \textbf{22255} & \textbf{22255} & \textbf{22255} \\
+\texttt{com-dblp} & social & \textbf{152131} & \textbf{152131} & \textbf{152131} & \textbf{152131} \\
+\texttt{com-amazon} & social & \textbf{174632} & \textbf{174632} & 174607 & \textbf{174632} \\
+\texttt{com-youtube} & social & \textbf{857945} & \textbf{857945} & \textbf{857945} & \textbf{857945} \\
+\texttt{soc-pokec-relationships} & social & 788752 & -- & 789337 & \textbf{789455} \\
+\texttt{as-skitter} & social & 1170579 & \textbf{1170580} & 1168374 & 1170573 \\
+\texttt{wiki-Talk} & social & \textbf{2338222} & \textbf{2338222} & \textbf{2338222} & \textbf{2338222} \\
+\texttt{com-lj} & social & \textbf{2085626} & \textbf{2085626} & 2085111 & \textbf{2085626} \\
+\midrule
+\texttt{web-Stanford} & web & 163375 & \textbf{163390} & 162954 & \textbf{163390} \\
+\texttt{web-BerkStan} & web & 408380 & \textbf{408482} & 406309 & 408470 \\
+\midrule
+\texttt{frb30-15-1} & bhoslib & \textbf{30} & \textbf{30} & \textbf{30} & \textbf{30} \\
+\texttt{frb35-17-1} & bhoslib & 34 & \textbf{35} & \textbf{35} & \textbf{35} \\
+\texttt{frb40-19-1} & bhoslib & 39 & \textbf{40} & \textbf{40} & \textbf{40} \\
+\texttt{frb45-21-1} & bhoslib & 44 & 43 & \textbf{45} & \textbf{45} \\
+\texttt{frb50-23-1} & bhoslib & 48 & \textbf{49} & \textbf{49} & \textbf{49} \\
+\texttt{frb53-24-1} & bhoslib & 51 & 51 & 51 & \textbf{52} \\
+\texttt{frb59-26-1} & bhoslib & 56 & \textbf{57} & 56 & 56 \\
+\bottomrule
+\end{tabular}}
+\end{table}

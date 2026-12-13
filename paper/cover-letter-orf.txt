@@ -1,0 +1,63 @@
+Quang-Vinh Dang
+British University Vietnam
+Hung Yen, Vietnam
+vinh.dq4@buv.edu.vn
+ORCID 0000-0002-3877-8024
+
+To the Editors
+Operations Research Forum
+
+Dear Editors,
+
+Please consider the enclosed manuscript, "Exact Large-Neighbourhood Search for the
+Maximum Independent Set Problem on Massive Sparse Graphs", for publication in
+Operations Research Forum. It is a computational study of a
+local-search heuristic for a core combinatorial optimization problem, with an algorithm,
+a proof of admissibility and monotonicity of its move, an implementation and an
+experimental evaluation.
+
+WHAT THE PAPER DOES
+
+The maximum independent set problem (equivalently minimum vertex cover) is usually
+attacked on large sparse graphs by safe reduction rules followed by local search. The
+paper studies a region move for that search: release a set of incumbent vertices,
+collect the outside vertices whose incumbent neighbours all lie in the set, and re-solve
+the resulting region by branch-and-reduce. Nothing outside the region conflicts with it,
+so the incumbent never worsens, including when sub-solves are truncated by a budget.
+
+WHAT IS AND IS NOT NEW
+
+The region construction is that of Borowitz, Grossmann and Schulz (ALENEX 2025) for
+dynamic independent sets, and the manuscript says so. Its contribution is the use of that
+construction as the inner move of a static solver, with reductions applied inside each
+region and an online rule for the number of released vertices, together with an
+experimental study that reports negative results as well as positive ones. In particular,
+this version adds a comparison, fixed in advance and run on one machine, with InfVC, a
+vertex-cover local search published at IJCAI 2025: on 18 Delaunay triangulations, including
+independent samples and public DIMACS10 graphs, the method is second to InfVC on every graph
+(by 0.04% on average) and significantly ahead of ReduMIS and FastVC; over the 27-instance
+benchmark InfVC is the strongest solver. Ablations separate exact repair from reductions
+inside the region, and kernel measurements show that residual kernel size alone does not
+predict where the method helps. Code, data and per-run records are public, so the claims can
+be checked in the technical review of supplementary material that the journal performs.
+
+PRIOR REVIEW AND TRANSPARENCY
+
+The manuscript is transferred from the Journal of Heuristics, whose editor declined it as
+of marginal interest to that readership and recommended a transfer. An earlier version was
+reviewed by another journal and not accepted; the reviews identified missing prior art,
+errors in the statistical comparison and missing experiments, and these are addressed.
+Two further submissions did not reach scientific assessment (one declined on scope, one
+returned because no reviewer could be found). Since then the comparison with the 2025
+solver above has been added. The manuscript is not under consideration elsewhere. No related
+unpublished work by the author exists. Generative AI tools were used for drafting, language
+editing and script preparation, as documented in Section 5.1; the author is responsible for
+all content.
+
+Every solution that a solver emits is independently verified. Source code, instance
+generators, checksums of every instance file and the raw per-run records are available
+at https://github.com/vinhqdang/max_independence_set. Supplementary material is provided
+as Online Resource 1.
+
+Sincerely,
+Quang-Vinh Dang

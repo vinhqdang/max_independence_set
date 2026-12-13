@@ -182,3 +182,27 @@ InfVC has the best mean on all 18 graphs; Cascade is second on all 18 (mean gap 
 InfVC), ahead of FastVC (0.123%) and ReduMIS (0.761%). The claim "ahead of every solver on
 Delaunay graphs" is refuted by the 2025 baseline. InfVC overran the budget slightly on the
 2^20 graphs (about 63 s against 60 s). Raw runs: `results/round2_delaunay.csv`.
+
+### Round 2, E2 and fairness check (13 December 2026)
+
+E2 (27-instance benchmark, all four solvers on one machine, seed 1; `results/round2_main.csv`):
+InfVC best on 22 instances, mean gap 0.068% over the 26 instances all four solved (ReduMIS
+returned nothing on soc-pokec); FastVC 0.223%, ReduMIS 0.365%, Cascade 0.519%. Cascade vs
+InfVC: 2 wins (roadNet-CA +21, as-skitter +6), 13 ties, 11 losses, p_Holm = 0.032. Cascade vs
+ReduMIS and FastVC: not significant (p_Holm = 0.32).
+
+Fairness check (`results/round2_cascade66.csv`): InfVC ran slightly over budget (median 61.5 s,
+max 65.9 s on the Delaunay set). Cascade rerun at 66 s on all 18 Delaunay graphs, three seeds:
+mean improvement 0.0002%, still behind InfVC on all 18, mean gap unchanged (0.040%).
+
+## Operations Research Forum (Springer), prepared 13 December 2026
+
+Transfer from the Journal of Heuristics. Springer Nature template with numbered citations in
+square brackets and the Springer Basic reference list (`sn-basic.bst` with
+`\setcitestyle{numbers,square}`), MSC codes 90C27, 90C59, 05C69, 05C85, "Statements and
+Declarations". The round-2 results are integrated: new abstract (207 words), Section 5
+"Comparison with a 2025 solver and on independent Delaunay graphs" replacing the
+Cascade-only Delaunay table, revised threats and conclusions.
+
+* Main manuscript: `paper/cascade-mis-orf.tex` (29 pp); Online Resource 1:
+  `paper/supplement-orf.tex` (19 pp); cover letter: `paper/cover-letter-orf.txt`.

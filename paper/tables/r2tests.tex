@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Paired Wilcoxon signed-rank tests of \textsc{Cascade} against each baseline on relative gaps to the best value, Holm-corrected over the three baselines, all solvers on one machine. E1: the 18 Delaunay graphs, mean over three seeds (the pre-registered primary test). E2: the 27-instance benchmark, seed 1, over the 26 instances on which all four solvers returned a solution. Win/tie/loss are from \textsc{Cascade}'s side.}
+\label{tab:r2tests}
+\small
+\fittable{\begin{tabular}{llrrrrr}
+\toprule
+Set & Baseline & win & tie & loss & $p$ & $p_{\mathrm{Holm}}$ \\
+\midrule
+E1 & ReduMIS & 18 & 0 & 0 & $<10^{-4}$ & $<10^{-4}$ \\
+E1 & FastVC & 18 & 0 & 0 & $<10^{-4}$ & $<10^{-4}$ \\
+E1 & InfVC & 0 & 0 & 18 & $<10^{-4}$ & $<10^{-4}$ \\
+\midrule
+E2 & ReduMIS & 4 & 13 & 9 & 0.2677 & 0.3208 \\
+E2 & FastVC & 13 & 9 & 4 & 0.1604 & 0.3208 \\
+E2 & InfVC & 2 & 13 & 11 & 0.0107 & 0.0321 \\
+\bottomrule
+\end{tabular}}
+\end{table}
